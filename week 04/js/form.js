@@ -18,3 +18,28 @@ tierRadios.forEach(function (radio) {
   radio.addEventListener('change', updateAnnualCost);
 });
 
+/* ---------- Task 2: Show / Hide Password Toggle ---------- */
+const passwordInput = document.getElementById('password');
+
+let showPasswordCheckbox = document.getElementById('show-password-checkbox');
+if (!showPasswordCheckbox) {
+  showPasswordCheckbox = document.createElement('input');
+  showPasswordCheckbox.type = 'checkbox';
+  showPasswordCheckbox.id = 'show-password-checkbox';
+
+  const showPasswordLabel = document.createElement('label');
+  showPasswordLabel.htmlFor = 'show-password-checkbox';
+  showPasswordLabel.textContent = 'Show password';
+
+  passwordInput.after(showPasswordCheckbox);
+  showPasswordCheckbox.after(showPasswordLabel);
+}
+
+showPasswordCheckbox.addEventListener('change', function () {
+  if (showPasswordCheckbox.checked) {
+    passwordInput.type = 'text';
+  } else {
+    passwordInput.type = 'password';
+  }
+});
+
