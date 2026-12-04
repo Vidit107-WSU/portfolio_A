@@ -43,3 +43,17 @@ showPasswordCheckbox.addEventListener('change', function () {
   }
 });
 
+/* ---------- Task 3: Textarea Character Counter ---------- */
+const comments = document.getElementById('comments');
+
+let charCounter = document.getElementById('char-counter');
+if (!charCounter) {
+  charCounter = document.createElement('span');
+  charCounter.id = 'char-counter';
+  comments.after(charCounter);
+}
+
+comments.addEventListener('input', function () {
+  charCounter.textContent = comments.value.length + ' characters';
+});
+
